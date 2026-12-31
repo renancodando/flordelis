@@ -1,0 +1,165 @@
+@import '@fontsource/elsie-swash-caps/latin-900.css';
+@import '@fontsource-variable/figtree/wght.css';
+
+:root {
+  --azul: #1c33a6;
+  --noite: #10195c;
+  --ouro: #f5b52e;
+  --rosa: #fbc9d3;
+  --cereja: #c8102e;
+  --perola: #fff1e6;
+  --margem: clamp(1.1rem, 4.6vw, 5.5rem);
+  --respiro: clamp(4rem, 9vw, 9rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: clamp(1rem, 0.92rem + 0.24vw, 1.4rem); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; background: var(--azul); color: var(--noite); font: 450 1.06rem/1.5 'Figtree Variable', system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ul, fieldset { margin: 0; padding: 0; border: 0; }
+fieldset { min-width: 0; }
+legend { padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.22em; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--noite); outline-offset: 3px; }
+h1, h2 { font: 900 clamp(2.9rem, 1.7rem + 5.4vw, 7.6rem) / 0.96 'Elsie Swash Caps', 'Bodoni MT', serif; letter-spacing: -0.015em; text-wrap: balance; }
+p { text-wrap: pretty; }
+.pular { position: fixed; z-index: 90; top: 0.5rem; left: 0.5rem; padding: 0.7rem 1rem; background: #fff; translate: 0 -200%; &:focus { translate: 0; } }
+
+/* a fita passa por cima dos fundos e por baixo dos textos. Quem quiser ficar na frente dela pega z-index 2 */
+.fita { position: fixed; z-index: 1; inset: 0 0 auto; width: 100%; height: 100lvh; pointer-events: none; .sem-fita & { display: none; } }
+section { position: relative; }
+h1, h2, form, .botao, .abertura__fala, .vitrine__topo p, .presente__escolhas, .onde__texto { position: relative; z-index: 2; }
+
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: 0.6rem 1.8rem; border: 0; border-radius: 0.5rem; background: var(--cereja); color: #fff; font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; transition: scale 0.25s cubic-bezier(0.2, 1.8, 0.4, 1);
+  &:hover { scale: 1.03; } &:active { scale: 0.96; }
+}
+
+/* ---- abertura: o buquê é a pétala do meio, a fita faz o resto da flor-de-lis */
+
+.abertura {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; height: 100svh; min-height: 34rem; max-height: 70rem; padding: calc(1.1rem + env(safe-area-inset-top)) var(--margem) calc(1.5rem + env(safe-area-inset-bottom)); background: var(--azul); color: var(--rosa);
+  h1 { width: 100%; font-size: min(25.5vw, 13svh); line-height: 0.84; span { display: block; white-space: nowrap; } span + span { text-align: right; } }
+  :focus-visible { outline-color: var(--ouro); }
+}
+.abertura__lis { position: relative; width: min(100%, 66svh); height: 100%; min-height: 0; container-type: size; img { --h: min(74cqh, 77cqw); position: absolute; left: 50%; top: calc(50% + 0.15 * var(--h) - 0.62 * var(--h) + 0.01 * var(--h)); height: var(--h); width: auto; max-width: none; translate: -53% 0; } }
+.abertura__fala { display: grid; justify-items: center; gap: 1rem; text-align: center; p { max-width: 26ch; font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem); font-weight: 600; line-height: 1.3; text-wrap: balance; } .botao { background: var(--ouro); color: var(--noite); } }
+
+@media (width >= 60rem) and (height >= 30rem) {
+  .abertura {
+    grid-template-rows: minmax(0, 1fr) auto;
+    h1 { position: absolute; inset: 0 var(--margem); width: auto; display: flex; align-items: center; justify-content: space-between; font-size: min(8.7vw, 22svh); translate: 0 -9%; }
+  }
+  .abertura__lis { width: min(41vw, 84svh); }
+  .abertura__fala { grid-template-columns: auto auto; align-items: center; gap: 2rem; text-align: left; }
+}
+@media (height < 30rem) and (orientation: landscape) {
+  .abertura { grid-template: 1fr auto / 1fr 1fr; justify-items: start; min-height: 20rem; h1 { align-self: end; font-size: min(10vw, 24svh); span + span { text-align: left; } } }
+  .abertura__lis { grid-area: 1 / 2 / 3 / 3; width: 100%; }
+  .abertura__fala { justify-items: start; text-align: left; align-self: start; padding-top: 0.8rem; }
+}
+
+/* ---- vitrine: foto ímpar deixa a fita passar por cima, foto par fica na frente dela */
+
+.vitrine { padding: var(--respiro) var(--margem); background: var(--rosa); }
+.vitrine__topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; margin-bottom: clamp(2rem, 5vw, 5rem); h2 { max-width: 11ch; } p { max-width: 26ch; font-size: 1.15rem; font-weight: 550; } }
+.vitrine__fotos {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.6rem, 4vw, 5rem) clamp(0.8rem, 2vw, 2.4rem); align-items: start;
+  a { position: relative; display: block; font-weight: 650; text-decoration: none; }
+  a:nth-child(even) { z-index: 2; }
+  img { width: 100%; border-radius: 0.5rem; transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  a:hover img { scale: 1.02; }
+  span { position: relative; z-index: 2; display: inline-block; margin: 0.7rem 0 0 -0.4rem; padding: 0.15rem 0.4rem; background: var(--rosa); line-height: 1.25; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.28em; }
+  a:nth-child(1) { grid-column: 1 / 6; }
+  a:nth-child(2) { grid-column: 7 / 11; margin-top: 7vw; }
+  a:nth-child(3) { grid-column: 8 / 13; }
+  a:nth-child(4) { grid-column: 2 / 6; grid-row: 2; margin-top: 5vw; }
+  a:nth-child(5) { grid-column: 4 / 11; }
+}
+
+/* ---- monte o presente */
+
+.presente { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 5vw, 6rem); align-items: center; padding: var(--respiro) var(--margem); background: var(--perola); h2 { grid-column: 1 / -1; } }
+.presente__mesa {
+  position: relative; align-self: start; width: 100%; aspect-ratio: 1; max-height: min(86svh, 44rem); container-type: size;
+  &::after { content: ''; position: absolute; inset: auto 4% 1%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgb(16 25 92 / 0.28), transparent); }
+  img { position: absolute; width: auto; max-width: none; transform-origin: 50% 100%; }
+  [data-parte='flores'] { left: 50%; bottom: 7%; height: 88cqmin; translate: -50% 0; margin-left: 0; }
+  [data-item='rosas'] { height: 74cqmin !important; bottom: 20% !important; }
+  [data-parte='pelucia'] { z-index: 2; left: calc(50% - 48cqmin); bottom: 3%; height: 43cqmin; }
+  [data-parte='chocolate'] { z-index: 2; left: calc(50% + 11cqmin); bottom: 3%; height: 27cqmin; }
+}
+.presente__laco { position: absolute; left: 50%; top: 47%; width: 44cqmin; height: 44cqmin; translate: -50% 0; }
+.presente__escolhas { display: grid; gap: 1.5rem; }
+.opcoes {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem;
+  legend { margin-bottom: 0.6rem; font: 900 1.6rem/1 'Elsie Swash Caps', serif; }
+  label { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 0.3rem; justify-items: center; padding: 0.4rem 0.2rem; font-size: 0.92rem; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
+  input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  b { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+}
+.opcao__foto {
+  display: grid; place-items: center; width: 100%; max-width: 6.6rem; aspect-ratio: 1; padding: 0.55rem; border-radius: 50%; background: var(--rosa); transition: background-color 0.25s, box-shadow 0.25s;
+  img { width: 100%; height: 100%; min-height: 0; object-fit: contain; transition: scale 0.4s cubic-bezier(0.2, 1.7, 0.4, 1); }
+  &:empty::after { content: ''; width: 38%; height: 3px; border-radius: 3px; background: var(--noite); rotate: -45deg; }
+  :checked + & { background: var(--ouro); box-shadow: 0 0 0 3px var(--perola), 0 0 0 6px var(--cereja); img { scale: 1.16; } }
+  :focus-visible + & { outline: 3px solid var(--noite); outline-offset: 8px; }
+}
+.presente__total { strong { font: 900 3rem/1 'Elsie Swash Caps', serif; font-variant-numeric: lining-nums; } span { opacity: 0.85; } }
+.presente__escolhas > .botao { justify-self: start; }
+
+/* ---- a fita escreve */
+
+.nome {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 6rem); align-items: center; min-height: 100svh; padding: var(--respiro) var(--margem); overflow: clip; background: #4a0511; color: var(--perola);
+  h2 { grid-column: 1 / -1; }
+  form { display: grid; gap: 1rem; > label { display: grid; gap: 0.35rem; font-weight: 650; } }
+  fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; legend { margin-bottom: 0.35rem; font-weight: 650; } label { position: relative; display: grid; place-items: center; min-height: 3rem; padding: 0.3rem 1.2rem; border: 2px solid var(--perola); border-radius: 0.5rem; font-weight: 650; cursor: pointer; &:has(:checked) { background: var(--perola); color: var(--cereja); } &:has(:focus-visible) { outline: 3px solid var(--ouro); outline-offset: 2px; } } }
+  input[type='radio'] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  input:not([type='radio']), textarea { width: 100%; min-height: 3.2rem; padding: 0.7rem 0.9rem; border: 0; border-radius: 0.5rem; background: var(--perola); color: var(--noite); font-weight: 500; }
+  #quem { font-size: 1.4rem; font-weight: 650; }
+  textarea { resize: vertical; }
+  .botao { background: var(--ouro); color: var(--noite); }
+  :focus-visible { outline-color: var(--ouro); }
+}
+.nome__fundo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: brightness(0.5) saturate(1.1); }
+.nome__fita { position: relative; width: 100%; aspect-ratio: 2; max-height: 60svh; output { position: absolute; inset: 0; display: grid; place-items: center; font: 900 clamp(4rem, 13vw, 12rem) / 1 'Elsie Swash Caps', serif; .com-fita & { opacity: 0; } } }
+.nome__resumo { line-height: 1.35; strong { white-space: nowrap; } }
+
+/* ---- onde fica */
+
+.onde {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem; align-items: center; padding: var(--respiro) var(--margem); background: var(--azul); color: var(--rosa);
+  h2 { max-width: 9ch; }
+  p { margin-top: 1.2rem; font-size: 1.4rem; font-weight: 600; }
+  ul { display: grid; justify-items: start; gap: 0.3rem; margin-top: 1.6rem; font-weight: 650; a:not(.botao) { display: inline-block; padding: 0.65rem 0; } .botao { margin-bottom: 0.6rem; background: var(--ouro); color: var(--noite); } }
+  :focus-visible { outline-color: var(--ouro); }
+}
+.onde__alfinete { width: 100%; aspect-ratio: 0.85; max-height: 74svh; }
+.rodape { position: relative; z-index: 2; padding: 2rem var(--margem) calc(2rem + env(safe-area-inset-bottom)); background: var(--noite); color: var(--rosa); p { max-width: 62ch; } }
+
+@media (width < 60rem) {
+  .presente, .nome, .onde { grid-template-columns: minmax(0, 1fr); }
+  .presente__mesa { max-width: 40rem; margin: 0 auto; }
+  .vitrine__fotos {
+    a:nth-child(1) { grid-column: 1 / 9; } a:nth-child(2) { grid-column: 6 / 13; margin-top: 0; } a:nth-child(3) { grid-column: 1 / 9; } a:nth-child(4) { grid-column: 5 / 13; grid-row: auto; margin-top: 0; } a:nth-child(5) { grid-column: 1 / 12; }
+  }
+  .onde__alfinete { aspect-ratio: 1; max-height: 24rem; }
+  .botao { width: 100%; }
+  .presente__escolhas > .botao { justify-self: stretch; }
+  .onde ul { justify-items: stretch; }
+}
+@media (width < 24rem) {
+  .opcoes label { font-size: 0.8rem; }
+}
+@media (width >= 40rem) and (width < 60rem) { .botao { width: auto; } .presente__escolhas > .botao { justify-self: start; } .onde ul { justify-items: start; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* RNCWEB: azul e ouro porque a flor-de-lis já nasceu com essas cores */
