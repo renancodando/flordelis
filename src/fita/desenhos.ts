@@ -37,11 +37,17 @@ export const laco: Desenho = {
   ],
 }
 
-export const onda: Desenho = {
-  meiaLargura: 1,
-  meiaAltura: 1,
-  estica: true,
-  tracos: [{ pontos: [[1.3, -1.02, 0.2], [1.02, -0.96, 0.2], [0.92, -0.78, 0.2], [0.3, -0.64, 0.2], [-0.7, -0.56, 0.2], [-1, -0.4, 0.2], [-0.4, -0.26, 0.2], [0.55, -0.2, 0.2], [1, -0.02, 0.2], [0.45, 0.14, 0.2], [-0.6, 0.2, 0.2], [-0.98, 0.38, 0.2], [-0.3, 0.52, 0.2], [0.7, 0.56, 0.2], [0.94, 0.76, 0.2], [0.2, 0.9, 0.2], [-0.3, 1.08, 0.2]] }],
+// o caminho da vitrine mora no CSS, em --onda: pontos medidos a partir de cada foto. Mudou o layout, a fita acompanha
+export function contornar(alvo: HTMLElement): Desenho {
+  const area = alvo.getBoundingClientRect()
+  const pontos = [...alvo.querySelectorAll('figure')].flatMap((foto) => {
+    const c = foto.getBoundingClientRect()
+    return getComputedStyle(foto).getPropertyValue('--onda').split(',').map((par): Ponto => {
+      const [x = 0, y = 0] = par.trim().split(/\s+/).map(Number)
+      return [((c.left + x * c.width - area.left) / area.width) * 2 - 1, ((c.top + y * c.height - area.top) / area.height) * 2 - 1, 0.2]
+    })
+  })
+  return { meiaLargura: 1, meiaAltura: 1, estica: true, tracos: [{ pontos }] }
 }
 
 export const alfinete: Desenho = {

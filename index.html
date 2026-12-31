@@ -6,11 +6,11 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#1c33a6" />
     <title>Flor de Lis: flores, pelúcias e chocolates em Barreiras</title>
-    <meta name="description" content="Prévia de landing page: monte o presente com flores, pelúcia e chocolate e mande o pedido pelo WhatsApp." />
+    <meta name="description" content="Flores, pelúcias e chocolates para presentear em Barreiras. Peça pelo WhatsApp." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" content="Prévia da página da Flor de Lis" />
-    <meta property="og:description" content="Monte o presente e veja a fita escrever o nome de quem vai receber. Criado pela RNCWEB para a loja conhecer." />
+    <meta property="og:title" content="Flor de Lis, floricultura em Barreiras" />
+    <meta property="og:description" content="Prévia da landing page criada pela RNCWEB para a loja conhecer." />
     <meta property="og:url" content="{{site}}/" />
     <meta property="og:image" content="{{site}}/cartao.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
     <script type="module" src="/src/principal.ts"></script>
   </head>
   <body>
-    <a class="pular" href="#presente">Pular para montar o presente</a>
+    <a class="pular" href="#titulo-loja">Pular para o que tem na loja</a>
     <canvas class="fita" data-fita-tela aria-hidden="true"></canvas>
 
     <main>
@@ -28,66 +28,66 @@
         <h1 id="titulo"><span>Flor</span> <span>de Lis</span></h1>
         <div class="abertura__lis" data-fita="lis"><img data-buque src="/src/fotos/recortes/pessego.webp" width="954" height="1119" fetchpriority="high" alt="Arranjo de rosas pêssego em vaso de vidro" /></div>
         <div class="abertura__fala">
-          <p>Flores, pelúcias e chocolates no mesmo presente, em Barreiras.</p>
-          <a class="botao" href="#presente">Montar um presente</a>
+          <p>Flores, pelúcias e chocolates para presentear em Barreiras.</p>
+          <a class="botao" href="{{zap:Oi! Vim pela página de vocês e queria mandar um presente.}}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
         </div>
       </section>
 
-      <section class="vitrine" aria-labelledby="titulo-vitrine">
-        <div class="vitrine__topo">
-          <h2 id="titulo-vitrine">Um pouco da vitrine</h2>
-          <p>Gostou de um? Toque na foto e peça igual pelo WhatsApp.</p>
-        </div>
-        <div class="vitrine__fotos" data-fita="onda">
-          <a data-igual="Buquê branco no kraft" target="_blank" rel="noopener"><img src="/src/fotos/vitrine/buque-branco.webp" width="1000" height="1330" loading="lazy" alt="" /><span>Buquê branco no kraft</span></a>
-          <a data-igual="Urso de laço" target="_blank" rel="noopener"><img src="/src/fotos/vitrine/urso-de-laco.webp" width="1000" height="1069" loading="lazy" alt="" /><span>Urso de laço</span></a>
-          <a data-igual="Rosas no papel de seda" target="_blank" rel="noopener"><img src="/src/fotos/vitrine/rosas-no-papel.webp" width="1000" height="1333" loading="lazy" alt="" /><span>Rosas no papel de seda</span></a>
-          <a data-igual="Brigadeiros" target="_blank" rel="noopener"><img src="/src/fotos/vitrine/brigadeiros.webp" width="1000" height="1120" loading="lazy" alt="" /><span>Brigadeiros</span></a>
-          <a data-igual="Tulipas com fita" target="_blank" rel="noopener"><img src="/src/fotos/vitrine/tulipas-na-madeira.webp" width="1000" height="975" loading="lazy" alt="" /><span>Tulipas com fita</span></a>
-        </div>
-      </section>
-
-      <section class="presente" id="presente" aria-labelledby="titulo-presente">
-        <h2 id="titulo-presente">Monte o presente</h2>
-        <div class="presente__mesa">
-          <img data-parte="flores" alt="" />
-          <img data-parte="pelucia" alt="" />
-          <img data-parte="chocolate" alt="" />
-          <div class="presente__laco" data-fita="laco"></div>
-        </div>
-        <div class="presente__escolhas">
-          <fieldset class="opcoes" data-opcoes="flores"><legend>Flores</legend></fieldset>
-          <fieldset class="opcoes" data-opcoes="pelucia"><legend>Pelúcia</legend></fieldset>
-          <fieldset class="opcoes" data-opcoes="chocolate"><legend>Chocolate</legend></fieldset>
-          <p class="presente__total"><strong data-total aria-live="polite"></strong> <span>valor de exemplo</span></p>
-          <a class="botao" href="#nome">Escrever o nome na fita</a>
+      <section class="loja" aria-labelledby="titulo-loja">
+        <h2 id="titulo-loja">O que tem na loja</h2>
+        <div class="loja__tudo" data-fita="onda">
+          <div class="loja__texto"><h3>Flores</h3><p>Buquês embrulhados no papel, arranjos no vaso e flores com laço de fita.</p></div>
+          <figure><img src="/src/fotos/vitrine/buque-branco.webp" width="1000" height="1330" loading="lazy" alt="Mão segurando um buquê branco embrulhado em papel kraft" /></figure>
+          <figure class="na-frente"><img src="/src/fotos/vitrine/rosas-no-papel.webp" width="1000" height="1333" loading="lazy" alt="Buquê de rosas cor-de-rosa em papel de seda branco" /></figure>
+          <figure><img src="/src/fotos/vitrine/tulipas-na-madeira.webp" width="1000" height="975" loading="lazy" alt="Tulipas cor-de-rosa amarradas com fita vermelha" /></figure>
+          <div class="loja__texto"><h3>Pelúcias</h3><p>Ursinhos para ir abraçados com as flores ou para chegar sozinhos.</p></div>
+          <figure class="na-frente"><img src="/src/fotos/vitrine/urso-de-laco.webp" width="1000" height="1069" loading="lazy" alt="Urso de pelúcia com laço no pescoço" /></figure>
+          <div class="loja__texto"><h3>Chocolates</h3><p>Para adoçar o presente e não chegar só com as flores na mão.</p></div>
+          <figure><img src="/src/fotos/vitrine/brigadeiros.webp" width="1000" height="1120" loading="lazy" alt="Pilha de brigadeiros" /></figure>
         </div>
       </section>
 
-      <section class="nome" id="nome" aria-labelledby="titulo-nome">
-        <img class="nome__fundo" src="/src/fotos/vitrine/rosas-vermelhas.webp" width="1900" height="1265" loading="lazy" alt="" />
-        <h2 id="titulo-nome">Para quem é?</h2>
-        <div class="nome__fita" data-fita="nome"><output data-escrito for="quem">Você</output></div>
-        <form id="pedido" data-pedido>
-          <label>Nome de quem vai receber<input id="quem" name="quem" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Mariana" required /></label>
-          <label>Recado do cartão<textarea name="recado" rows="2" maxlength="160" placeholder="Só para lembrar que você é amada"></textarea></label>
-          <label>Quando<input type="date" name="quando" /></label>
-          <fieldset><legend>Como</legend>
-            <label><input type="radio" name="como" value="Entregar" checked />Entregar</label>
-            <label><input type="radio" name="como" value="Vou buscar na loja" />Vou buscar</label>
+      <section class="dizer" aria-labelledby="titulo-dizer">
+        <img class="dizer__fundo" src="/src/fotos/vitrine/rosas-vermelhas.webp" width="1900" height="1265" loading="lazy" alt="" />
+        <h2 id="titulo-dizer">O que você quer dizer?</h2>
+        <div class="dizer__fita" data-fita="nome"><output data-escrito>Te amo</output></div>
+        <div class="dizer__escolha">
+          <fieldset data-frases><legend>Escolha e a fita escreve</legend>
+            <label><input type="radio" name="frase" value="Te amo" checked />Te amo</label>
+            <label><input type="radio" name="frase" value="Parabéns" />Parabéns</label>
+            <label><input type="radio" name="frase" value="Obrigado" />Obrigado</label>
+            <label><input type="radio" name="frase" value="Desculpa" />Desculpa</label>
+            <label><input type="radio" name="frase" value="Saudade" />Saudade</label>
           </fieldset>
-          <p class="nome__resumo"><span data-resumo></span> <strong data-total></strong></p>
-          <button class="botao" type="submit">Mandar pedido no WhatsApp</button>
-        </form>
+          <a class="botao" data-mandar href='{{zap:Oi! Quero um presente para dizer "Te amo". O que vocês têm hoje?}}' target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+      </section>
+
+      <section class="pedir" aria-labelledby="titulo-pedir">
+        <div class="pedir__mesa" data-mesa>
+          <img class="pedir__flores" src="/src/fotos/recortes/tulipas.webp" width="773" height="817" loading="lazy" alt="Presente montado com tulipas no vaso" />
+          <img class="pedir__urso" src="/src/fotos/recortes/urso-camiseta.webp" width="900" height="836" loading="lazy" alt="Urso de pelúcia com camiseta I love you" />
+          <img class="pedir__doce" src="/src/fotos/recortes/brigadeiros.webp" width="900" height="683" loading="lazy" alt="Brigadeiros" />
+          <div class="pedir__laco" data-fita="laco"></div>
+        </div>
+        <div class="pedir__texto">
+          <h2 id="titulo-pedir">Como pedir</h2>
+          <ol>
+            <li>Chame no WhatsApp e conte para quem é o presente.</li>
+            <li>Veja as fotos do que tem na loja e escolha.</li>
+            <li>Busque na loja ou combine a entrega.</li>
+          </ol>
+          <a class="botao" href="{{zap:Oi! Vim pela página de vocês e queria mandar um presente.}}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
       </section>
 
       <section class="onde" aria-labelledby="titulo-onde">
         <div class="onde__texto">
           <h2 id="titulo-onde">Rua Alberto Coimbra</h2>
           <p>Bairro Sandra Regina, Barreiras</p>
+          <a class="botao" href="{{zap:Oi! Vim pela página de vocês e queria mandar um presente.}}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
           <ul>
-            <li><a class="botao" data-mapa target="_blank" rel="noopener">Abrir no mapa</a></li>
-            <li><a data-zap target="_blank" rel="noopener">WhatsApp (77) 99853-9242</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Floricultura+Flor+de+Lis+Rua+Alberto+Coimbra+Sandra+Regina+Barreiras+BA" target="_blank" rel="noopener">Ver no mapa</a></li>
             <li><a href="tel:+557736115846">Ligar (77) 3611-5846</a></li>
             <li><a href="https://www.instagram.com/floresflordelisba/" target="_blank" rel="noopener">Instagram @floresflordelisba</a></li>
           </ul>
@@ -96,6 +96,7 @@
       </section>
     </main>
 
-    <footer class="rodape"><p><strong>Esta é uma prévia criada pela RNCWEB.</strong> Fotos, preços e estoque são de exemplo, e a página ainda não é a oficial da loja.</p></footer>
+    <a class="botao flutuante" data-flutuante inert href="{{zap:Oi! Vim pela página de vocês e queria mandar um presente.}}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    <footer class="rodape"><p><strong>Esta é uma prévia criada pela RNCWEB.</strong> Fotos e textos são de exemplo, e a página ainda não é a oficial da loja.</p></footer>
   </body>
 </html>

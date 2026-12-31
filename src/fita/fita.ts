@@ -1,14 +1,14 @@
 import { busca, buscaTodos, menosMovimento } from '../nucleo/util.ts'
-import { alfinete, assentar, escrever, florDeLis, laco, onda, PONTOS, type Assentado, type Desenho } from './desenhos.ts'
+import { alfinete, assentar, contornar, escrever, florDeLis, laco, PONTOS, type Assentado, type Desenho } from './desenhos.ts'
 import { pixel, vertice } from './sombreadores.ts'
 
 interface Jeito { cor: string; largura: number; pena: number; firme: number; sopro: number }
 // pena manda no fino e grosso, firme garante que a fita nunca suma de perfil
-const jeitos: Record<string, Jeito & { desenho: () => Desenho }> = {
+const jeitos: Record<string, Jeito & { desenho: (alvo: HTMLElement) => Desenho }> = {
   lis: { cor: '#f5b52e', largura: 0.16, pena: 0.5, firme: 0.68, sopro: 3.4, desenho: () => florDeLis },
-  onda: { cor: '#d3122f', largura: 0.09, pena: 0.75, firme: 0.45, sopro: 6, desenho: () => onda },
+  onda: { cor: '#d3122f', largura: 0.09, pena: 0.75, firme: 0.45, sopro: 6, desenho: contornar },
   laco: { cor: '#d3122f', largura: 0.29, pena: 0.38, firme: 0.72, sopro: 1.6, desenho: () => laco },
-  nome: { cor: '#fff1e6', largura: 3.3, pena: 0.5, firme: 0.62, sopro: 0.9, desenho: () => escrever('Você') },
+  nome: { cor: '#fff1e6', largura: 3.3, pena: 0.5, firme: 0.62, sopro: 0.9, desenho: (alvo) => escrever(alvo.textContent!.trim()) },
   alfinete: { cor: '#f5b52e', largura: 0.17, pena: 0.5, firme: 0.6, sopro: 3, desenho: () => alfinete },
 }
 interface Pose { nome: string; jeito: Jeito; desenho: Desenho; alvo: HTMLElement; secao: HTMLElement; x: number; y: number; l: number; a: number; comeca: number; acaba: number; atual?: Assentado; anterior?: Float32Array; meioCaminho: Float32Array; troca: number }
@@ -24,7 +24,7 @@ export function iniciarFita() {
   const foto = busca<HTMLImageElement>('[data-buque]')!
   const parado = menosMovimento()
   const gl = quadro.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' })
-  const nada = { escreverNome: (_: string) => {}, balancar: () => {} }
+  const nada = { reescrever: (_: string) => {}, balancar: () => {} }
   if (!gl) return raiz.classList.add('sem-fita'), nada
 
   const programa = gl.createProgram()
@@ -56,7 +56,7 @@ export function iniciarFita() {
   const poses: Pose[] = buscaTodos('[data-fita]').map((alvo) => {
     const nome = alvo.dataset.fita!
     const { desenho, ...jeito } = jeitos[nome]!
-    return { nome, jeito, desenho: desenho(), alvo, secao: alvo.closest('section')!, x: 0, y: 0, l: 0, a: 0, comeca: 0, acaba: 0, meioCaminho: new Float32Array(PONTOS * 4), troca: -1e4 }
+    return { nome, jeito, desenho: desenho(alvo), alvo, secao: alvo.closest('section')!, x: 0, y: 0, l: 0, a: 0, comeca: 0, acaba: 0, meioCaminho: new Float32Array(PONTOS * 4), troca: -1e4 }
   })
   const buque = { x: 0, y: 0, l: 1, a: 1, pronto: false }
   // desvio é o quanto cada ponto está fora do lugar. A mola puxa de volta e os vizinhos dividem o tranco
@@ -91,7 +91,9 @@ export function iniciarFita() {
       const meio = p.y + p.a / 2
       p.comeca = Math.min(meio, s.y + innerHeight / 2)
       p.acaba = Math.max(meio, s.y + s.a - innerHeight / 2)
-      if (!p.atual || l !== p.l || a !== p.a) p.atual = assentar(p.desenho, p.l, p.a)
+      if (p.atual && l === p.l && a === p.a) continue
+      if (p.nome === 'onda') p.desenho = contornar(p.alvo)
+      p.atual = assentar(p.desenho, p.l, p.a)
     }
     Object.assign(buque, ondeEsta(foto))
     pedir()
@@ -261,7 +263,7 @@ export function iniciarFita() {
   raiz.classList.add('com-fita')
 
   return {
-    escreverNome(texto: string) {
+    reescrever(texto: string) {
       const p = poses.find((x) => x.nome === 'nome')
       if (!p?.atual) return
       const agora = performance.now()
